@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--bsp-canvas);
+  --color-surface: var(--bsp-surface);
+  --color-surface-card: var(--bsp-surface-card);
+  --color-line: var(--bsp-line);
+  --color-line-strong: var(--bsp-line-strong);
+  --color-ink: var(--bsp-ink);
+  --color-ink-muted: var(--bsp-ink-muted);
+  --color-ink-subtle: var(--bsp-ink-subtle);
+  --color-accent: var(--bsp-accent);
+  --color-accent-fill: var(--bsp-accent-fill);
+  --color-accent-hover: var(--bsp-accent-hover);
+  --color-accent-soft: var(--bsp-accent-soft);
+  --color-warning-bg: var(--bsp-warning-bg);
+  --color-warning-ink: var(--bsp-warning-ink);
+  --color-warning-line: var(--bsp-warning-line);
+  --color-error-bg: var(--bsp-error-bg);
+  --color-error-ink: var(--bsp-error-ink);
+  --color-error-line: var(--bsp-error-line);
+  --color-ok-bg: var(--bsp-ok-bg);
+  --color-ok-ink: var(--bsp-ok-ink);
+  --color-ok-line: var(--bsp-ok-line);
+}
+
+/* Light Theme (Default): Warm Alabaster Editorial */
+:root {
+  color-scheme: light;
+  --bsp-canvas: #faf9f7;
+  --bsp-surface: #f2efea;
+  --bsp-surface-card: #ffffff;
+  --bsp-line: #e2ddd5;
+  --bsp-line-strong: #cbc4b8;
+  --bsp-ink: #1a1918;
+  --bsp-ink-muted: #524d47;
+  --bsp-ink-subtle: #666059;
+  --bsp-accent: #1e3a5f;
+  --bsp-accent-fill: #1e3a5f;
+  --bsp-accent-hover: #162d4b;
+  --bsp-accent-soft: #ebf0f5;
+  --bsp-warning-bg: #fbf3e4;
+  --bsp-warning-ink: #72450a;
+  --bsp-warning-line: #e8d2a7;
+  --bsp-error-bg: #fbeceb;
+  --bsp-error-ink: #8a231c;
+  --bsp-error-line: #e8bebc;
+  --bsp-ok-bg: #edf4ef;
+  --bsp-ok-ink: #214c34;
+  --bsp-ok-line: #c2dac9;
+  --bsp-diag-bust: #1e3a5f;
+  --bsp-diag-under: #8a5610;
+  --bsp-diag-outline: #524d47;
+}
+
+/* Dark Theme: Evening Linen (calm warm slate charcoal, zero stark #000) */
+.dark {
+  color-scheme: dark;
+  --bsp-canvas: #15161a;
+  --bsp-surface: #1d1f25;
+  --bsp-surface-card: #23262e;
+  --bsp-line: #343843;
+  --bsp-line-strong: #4e5463;
+  --bsp-ink: #f3f1ed;
+  --bsp-ink-muted: #c8c3ba;
+  --bsp-ink-subtle: #aba59b;
+  --bsp-accent: #90b8e8;
+  --bsp-accent-fill: #2e5b94;
+  --bsp-accent-hover: #254b7a;
+  --bsp-accent-soft: #223044;
+  --bsp-warning-bg: #2f2618;
+  --bsp-warning-ink: #f2ca82;
+  --bsp-warning-line: #5b4827;
+  --bsp-error-bg: #351f1e;
+  --bsp-error-ink: #f5b3ad;
+  --bsp-error-line: #663634;
+  --bsp-ok-bg: #1c2e24;
+  --bsp-ok-ink: #9dd4b2;
+  --bsp-ok-line: #305440;
+  --bsp-diag-bust: #90b8e8;
+  --bsp-diag-under: #e8b566;
+  --bsp-diag-outline: #aba59b;
+}
+
+@layer base {
+  html {
+    background-color: var(--bsp-canvas);
+    color: var(--bsp-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bsp-canvas);
+    color: var(--bsp-ink);
+    line-height: 1.65;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+    color: var(--bsp-ink);
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bsp-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.prose-measure {
+  max-width: 70ch;
+}
+
+.editorial-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  :root, .dark {
+    --bsp-canvas: #ffffff;
+    --bsp-surface: #f5f5f5;
+    --bsp-surface-card: #ffffff;
+    --bsp-ink: #000000;
+    --bsp-ink-muted: #333333;
+    --bsp-ink-subtle: #444444;
+    --bsp-line: #cccccc;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}

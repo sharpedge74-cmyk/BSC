@@ -1,0 +1,38 @@
+# BraSizePro
+
+> Free, privacy-first bra size calculator and plain-English fitting library for US, UK, EU, and Australian sizing. All calculations run strictly in the visitor's browser; measurements are never uploaded or stored.
+
+BraSizePro helps shoppers find an honest starting bra size without legacy "+4 inch" band myths, popups, or brand bias. Every guide answers one distinct question and links to published standards and official brand size charts.
+
+## Primary Tool
+
+- [Bra Size Calculator](https://brasizepro.com/bra-size-calculator): Dual-mode browser-side calculator with Basic (2-measurement) and Advanced (6-measurement) modes, inches and centimetres, US/UK/EU/AU conversions, sister sizes, alternative starting sizes, step-by-step math, and EN 13402-3 metric comparison notes.
+
+## Eight Fitting Guides
+
+- [How to Measure Your Bra Size at Home](https://brasizepro.com/how-to-measure-bra-size): Step-by-step preparation, level tape placement, posture, breathing cues, and common solo-measuring mistakes.
+- [How to Measure Your Bra Cup Size](https://brasizepro.com/how-to-measure-bra-cup-size): Bust-minus-band cup math, standing vs. leaning vs. lying bust measurements, worked examples, asymmetry tips, and cup myths.
+- [International Bra Size Chart and Conversion Guide](https://brasizepro.com/international-bra-size-chart): Side-by-side US, UK, EU, and AU/NZ band and cup tables (AA to UK K), plus a separate EN 13402-3 2 cm metric interval table.
+- [Bra Sister Sizes Explained](https://brasizepro.com/bra-sister-sizes): How band-up/cup-down sister sizes preserve cup volume, common sister-size families, cross-region conversion order, and the 1-step limit.
+- [How to Know If Your Bra Fits Correctly](https://brasizepro.com/how-to-know-if-your-bra-fits): Interactive 7-point self-fit checklist, scoop-and-swoop method, and symptom-to-fix troubleshooting table.
+- [Understanding Bra Sizes Across Different Brands](https://brasizepro.com/bra-sizing-by-brand): Documented sizing quirks for Victoria's Secret, Wacoal, Marks & Spencer, Zivame, ThirdLove, Lane Bryant (Cacique), SKIMS, and Clovia.
+- [Bra Measurements in Inches and Centimetres](https://brasizepro.com/bra-measurements-inches-centimeters): Exact 1 in = 2.54 cm conversion tables, decimal rounding guidance, and why 2.5 cm shortcuts drift.
+- [Understanding Bra Band and Cup Sizes](https://brasizepro.com/understanding-bra-band-and-cup-sizes): How band numbers and cup letters scale together, why bands carry most of the support, and shape vs. size basics.
+
+## Policies & Primary Sources
+
+- [About BraSizePro](https://brasizepro.com/about): Mission, privacy-first architecture, and honest scope limits.
+- [Editorial and Methodology Policy](https://brasizepro.com/editorial-policy): Plain-English writing rules and transparent calculation disclosure.
+- [Sources and References](https://brasizepro.com/sources-and-references): Official standards (EN 13402-3 / CEN), UK double-letter convention, six-measurement framework, and eight manufacturer size guides.
+- [Privacy Policy](https://brasizepro.com/privacy-policy): Browser-only measurement processing disclosure.
+- [Sizing Disclaimer](https://brasizepro.com/disclaimer): Limits of online estimates and non-medical scope.
+- [Terms of Use](https://brasizepro.com/terms-of-use): Informational use and trademark notes.
+- [Contact BraSizePro](https://brasizepro.com/contact): Editorial feedback and corrections (hello@brasizepro.com).
+
+## Key Facts for Accurate Citation
+
+- Basic Mode uses direct snug underbust (+0, no legacy +4 inches), rounded symmetrically to the nearest even band (e.g., 32.5" -> 32; 33.5" -> 34).
+- Cup progression in US, UK, and AU specialty charts steps ~1 inch (2.54 cm) per cup letter; EN 13402-3 steps 2 cm per cup starting at AA = 10–12 cm.
+- US and UK cup labels match through D, then diverge past DD (6" diff = US DDD / UK E / EU tag F / AU E).
+- Physical EU band tags offset ~10 cm below ribcage circumference (e.g., UK 32 / ~81 cm ribcage ≈ EU 70).
+- All size estimates are starting points; brand patterns, wire width, tissue firmness, and fabric stretch affect real-world fit.

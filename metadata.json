@@ -1,0 +1,6 @@
+{
+  "name": "BraSizePro",
+  "description": "A transparent, privacy-first bra size calculator supporting US, UK, EU, and Australian sizing, backed by eight original measuring, fit, brand, and conversion guides.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BraSizePro – Free Bra Size Calculator &amp; Honest Fit Guides</title>
+    <meta
+      name="description"
+      content="Skip the +4 sizing myth. Find your starting bra size in US, UK, EU, and AU systems with a private calculator and eight plain-English fitting guides."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BraSizePro" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="BraSizePro – Free Bra Size Calculator &amp; Honest Fit Guides" />
+    <meta
+      property="og:description"
+      content="Skip the +4 sizing myth. Find your starting bra size in US, UK, EU, and AU systems with a private calculator and eight plain-English fitting guides."
+    />
+    <meta property="og:url" content="https://brasizepro.com/" />
+    <meta property="og:image" content="https://brasizepro.com/src/assets/images/hero_measuring_tape.webp" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="896" />
+    <meta property="og:image:alt" content="Soft woven cream tailor measuring tape coiled neatly over folded alabaster linen fabric" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BraSizePro – Free Bra Size Calculator &amp; Honest Fit Guides" />
+    <meta
+      name="twitter:description"
+      content="Skip the +4 sizing myth. Find your starting bra size in US, UK, EU, and AU systems with a private calculator and eight plain-English fitting guides."
+    />
+    <meta name="twitter:image" content="https://brasizepro.com/src/assets/images/hero_measuring_tape.webp" />
+    <meta name="twitter:image:alt" content="Soft woven cream tailor measuring tape coiled neatly over folded alabaster linen fabric" />
+    <link rel="canonical" href="https://brasizepro.com/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="theme-color" content="#FAF9F7" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('brasizepro-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (!stored && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#15161A');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
