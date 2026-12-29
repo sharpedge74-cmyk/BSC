@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found | BraSizePro</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="The requested BraSizePro page could not be found. Visit our bra size calculator or browse our eight fitting guides." />
+    <script>
+      (function () {
+        var raw = (window.location.pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
+        var canonical = [
+          '/',
+          '/bra-size-calculator',
+          '/how-to-measure-bra-size',
+          '/how-to-measure-bra-cup-size',
+          '/international-bra-size-chart',
+          '/bra-sister-sizes',
+          '/how-to-know-if-your-bra-fits',
+          '/bra-sizing-by-brand',
+          '/bra-measurements-inches-centimeters',
+          '/understanding-bra-band-and-cup-sizes',
+          '/about',
+          '/contact',
+          '/privacy-policy',
+          '/terms-of-use',
+          '/disclaimer',
+          '/editorial-policy',
+          '/sources-and-references'
+        ];
+        var redirects = {
+          '/calculator': '/bra-size-calculator',
+          '/bra-calculator': '/bra-size-calculator',
+          '/cup-size-calculator': '/bra-size-calculator',
+          '/band-size-calculator': '/bra-size-calculator',
+          '/bust-size-calculator': '/bra-size-calculator',
+          '/bra-measurement-calculator': '/bra-size-calculator',
+          '/measure-bra-size': '/how-to-measure-bra-size',
+          '/how-to-measure': '/how-to-measure-bra-size',
+          '/measuring-guide': '/how-to-measure-bra-size',
+          '/cup-size-chart': '/how-to-measure-bra-cup-size',
+          '/measure-cup-size': '/how-to-measure-bra-cup-size',
+          '/bra-cup-sizes': '/how-to-measure-bra-cup-size',
+          '/bra-size-chart': '/international-bra-size-chart',
+          '/size-chart': '/international-bra-size-chart',
+          '/us-to-uk-bra-size': '/international-bra-size-chart',
+          '/eu-bra-size-chart': '/international-bra-size-chart',
+          '/au-bra-size-chart': '/international-bra-size-chart',
+          '/conversion-chart': '/international-bra-size-chart',
+          '/sister-size-calculator': '/bra-sister-sizes',
+          '/sister-size-chart': '/bra-sister-sizes',
+          '/sister-sizes': '/bra-sister-sizes',
+          '/fit-guide': '/how-to-know-if-your-bra-fits',
+          '/bra-fit-checklist': '/how-to-know-if-your-bra-fits',
+          '/bra-fit-problems': '/how-to-know-if-your-bra-fits',
+          '/victorias-secret-bra-size-calculator': '/bra-sizing-by-brand',
+          '/wacoal-size-calculator': '/bra-sizing-by-brand',
+          '/marks-and-spencer-size-chart': '/bra-sizing-by-brand',
+          '/zivame-bra-size-calculator': '/bra-sizing-by-brand',
+          '/thirdlove-size-chart': '/bra-sizing-by-brand',
+          '/lane-bryant-size-chart': '/bra-sizing-by-brand',
+          '/skims-size-chart': '/bra-sizing-by-brand',
+          '/clovia-bra-size-calculator': '/bra-sizing-by-brand',
+          '/cm-to-inches-bra-size': '/bra-measurements-inches-centimeters',
+          '/bra-size-in-cm': '/bra-measurements-inches-centimeters',
+          '/inches-to-cm': '/bra-measurements-inches-centimeters',
+          '/how-bra-sizes-work': '/understanding-bra-band-and-cup-sizes',
+          '/band-vs-cup': '/understanding-bra-band-and-cup-sizes',
+          '/what-is-my-bra-size': '/understanding-bra-band-and-cup-sizes',
+          '/about-us': '/about',
+          '/contact-us': '/contact',
+          '/privacy': '/privacy-policy',
+          '/terms': '/terms-of-use'
+        };
+        var target = redirects[raw] || (raw.indexOf('/brand-charts/') === 0 ? '/bra-sizing-by-brand' : null);
+        if (!target && canonical.indexOf(raw) !== -1 && raw !== window.location.pathname) {
+          target = raw;
+        }
+        if (target && target !== window.location.pathname) {
+          window.location.replace(target + window.location.search + window.location.hash);
+        }
+      })();
+    </script>
+  </head>
+  <body style="font-family: system-ui, -apple-system, sans-serif; background: #faf9f7; color: #1a1918; margin: 0; padding: 4rem 1.5rem; text-align: center;">
+    <main style="max-width: 36rem; margin: 0 auto;">
+      <p style="font-family: ui-monospace, monospace; font-size: 0.875rem; color: #666059;">404</p>
+      <h1 style="font-size: 2rem; margin: 0.5rem 0 1rem;">We could not find that page</h1>
+      <p style="color: #524d47; line-height: 1.6;">
+        The link may have moved during the BraSizePro redesign. Open the calculator or return home to browse our eight fitting guides.
+      </p>
+      <p style="margin-top: 2rem;">
+        <a href="/bra-size-calculator" style="display: inline-block; background: #1e3a5f; color: #fff; padding: 0.75rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 500; margin-right: 0.75rem;">Open Bra Size Calculator</a>
+        <a href="/" style="display: inline-block; border: 1px solid #cbc4b8; color: #1a1918; padding: 0.75rem 1.25rem; border-radius: 6px; text-decoration: none; font-weight: 500;">Back to Home</a>
+      </p>
+    </main>
+  </body>
+</html>

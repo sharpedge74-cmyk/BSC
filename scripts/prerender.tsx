@@ -123,7 +123,65 @@ for (const route of ROUTES) {
   generatedCount += 1;
 }
 
-// Branded static 404 page for hosts like GitHub Pages (CNAME: brasizepro.com)
+// Branded static 404 page + smart single-hop redirector for GitHub Pages (CNAME: brasizepro.com)
+const ghPagesRedirectScript = `    <script>
+      (function () {
+        var raw = (window.location.pathname || '/').replace(/\\/+$/, '').toLowerCase() || '/';
+        var canonical = ${JSON.stringify(ROUTES.map((r) => r.path))};
+        var redirects = {
+          '/calculator': '/bra-size-calculator',
+          '/bra-calculator': '/bra-size-calculator',
+          '/cup-size-calculator': '/bra-size-calculator',
+          '/band-size-calculator': '/bra-size-calculator',
+          '/bust-size-calculator': '/bra-size-calculator',
+          '/bra-measurement-calculator': '/bra-size-calculator',
+          '/measure-bra-size': '/how-to-measure-bra-size',
+          '/how-to-measure': '/how-to-measure-bra-size',
+          '/measuring-guide': '/how-to-measure-bra-size',
+          '/cup-size-chart': '/how-to-measure-bra-cup-size',
+          '/measure-cup-size': '/how-to-measure-bra-cup-size',
+          '/bra-cup-sizes': '/how-to-measure-bra-cup-size',
+          '/bra-size-chart': '/international-bra-size-chart',
+          '/size-chart': '/international-bra-size-chart',
+          '/us-to-uk-bra-size': '/international-bra-size-chart',
+          '/eu-bra-size-chart': '/international-bra-size-chart',
+          '/au-bra-size-chart': '/international-bra-size-chart',
+          '/conversion-chart': '/international-bra-size-chart',
+          '/sister-size-calculator': '/bra-sister-sizes',
+          '/sister-size-chart': '/bra-sister-sizes',
+          '/sister-sizes': '/bra-sister-sizes',
+          '/fit-guide': '/how-to-know-if-your-bra-fits',
+          '/bra-fit-checklist': '/how-to-know-if-your-bra-fits',
+          '/bra-fit-problems': '/how-to-know-if-your-bra-fits',
+          '/victorias-secret-bra-size-calculator': '/bra-sizing-by-brand',
+          '/wacoal-size-calculator': '/bra-sizing-by-brand',
+          '/marks-and-spencer-size-chart': '/bra-sizing-by-brand',
+          '/zivame-bra-size-calculator': '/bra-sizing-by-brand',
+          '/thirdlove-size-chart': '/bra-sizing-by-brand',
+          '/lane-bryant-size-chart': '/bra-sizing-by-brand',
+          '/skims-size-chart': '/bra-sizing-by-brand',
+          '/clovia-bra-size-calculator': '/bra-sizing-by-brand',
+          '/cm-to-inches-bra-size': '/bra-measurements-inches-centimeters',
+          '/bra-size-in-cm': '/bra-measurements-inches-centimeters',
+          '/inches-to-cm': '/bra-measurements-inches-centimeters',
+          '/how-bra-sizes-work': '/understanding-bra-band-and-cup-sizes',
+          '/band-vs-cup': '/understanding-bra-band-and-cup-sizes',
+          '/what-is-my-bra-size': '/understanding-bra-band-and-cup-sizes',
+          '/about-us': '/about',
+          '/contact-us': '/contact',
+          '/privacy': '/privacy-policy',
+          '/terms': '/terms-of-use'
+        };
+        var target = redirects[raw] || (raw.indexOf('/brand-charts/') === 0 ? '/bra-sizing-by-brand' : null);
+        if (!target && canonical.indexOf(raw) !== -1 && raw !== window.location.pathname) {
+          target = raw;
+        }
+        if (target && target !== window.location.pathname) {
+          window.location.replace(target + window.location.search + window.location.hash);
+        }
+      })();
+    </script>`;
+
 const notFoundTitle = 'Page Not Found | BraSizePro';
 const notFoundDescription =
   'The requested BraSizePro page could not be found. Visit our bra size calculator or browse our eight fitting guides.';
@@ -164,7 +222,7 @@ notFoundHtml = notFoundHtml.replace(/\s*<meta\s+property="og:url"\s+content="[\s
 notFoundHtml = notFoundHtml.replace(/\s*<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/>/, '');
 notFoundHtml = notFoundHtml.replace(
   '</head>',
-  '    <meta name="robots" content="noindex, follow" />\n  </head>',
+  `    <meta name="robots" content="noindex, follow" />\n${ghPagesRedirectScript}\n  </head>`,
 );
 notFoundHtml = notFoundHtml.replace('<div id="root"></div>', `<div id="root">${notFoundApp}</div>`);
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
