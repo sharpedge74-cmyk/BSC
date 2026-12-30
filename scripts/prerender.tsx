@@ -229,7 +229,16 @@ notFoundHtml = notFoundHtml.replace(
 notFoundHtml = notFoundHtml.replace('<div id="root"></div>', `<div id="root">${notFoundApp}</div>`);
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
 
-// Enhanced sitemap.xml generated from ROUTES (single source of truth)
+// Clean, strictly Google/Bing-compliant sitemap.xml generated from ROUTES.
+// Omits deprecated tags (changefreq, priority, image:title, image:caption) and redundant
+// single-language hreflang tags. Only includes <image:image> on pages that actually render a photo.
+const PAGE_IMAGES: Record<string, string> = {
+  '/': `${SITE_URL}/src/assets/images/hero_measuring_tape.webp`,
+  '/how-to-measure-bra-size': `${SITE_URL}/src/assets/images/guide_home_measuring.webp`,
+  '/bra-sizing-by-brand': `${SITE_URL}/src/assets/images/guide_brand_textiles.webp`,
+  '/bra-measurements-inches-centimeters': `${SITE_URL}/src/assets/images/guide_precision_ruler.webp`,
+};
+
 function escapeXml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -241,29 +250,27 @@ function escapeXml(value: string): string {
 
 const sitemapEntries = ROUTES.map((route) => {
   const loc = `${SITE_URL}${route.path}`;
-  const imgUrl = `${SITE_URL}${route.ogImage}`;
-  return [
+  const imgUrl = PAGE_IMAGES[route.path];
+  const lines = [
     '  <url>',
     `    <loc>${escapeXml(loc)}</loc>`,
     `    <lastmod>${LAST_REVIEWED_DATE}</lastmod>`,
-    `    <changefreq>${route.changefreq}</changefreq>`,
-    `    <priority>${route.priority}</priority>`,
-    `    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(loc)}" />`,
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(loc)}" />`,
-    '    <image:image>',
-    `      <image:loc>${escapeXml(imgUrl)}</image:loc>`,
-    `      <image:title>${escapeXml(route.ogImageTitle)}</image:title>`,
-    `      <image:caption>${escapeXml(route.ogImageAlt)}</image:caption>`,
-    '    </image:image>',
-    '  </url>',
-  ].join('\n');
+  ];
+  if (imgUrl) {
+    lines.push(
+      '    <image:image>',
+      `      <image:loc>${escapeXml(imgUrl)}</image:loc>`,
+      '    </image:image>',
+    );
+  }
+  lines.push('  </url>');
+  return lines.join('\n');
 }).join('\n');
 
 const sitemapXml = [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-  '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
-  '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
   sitemapEntries,
   '</urlset>',
   '',
@@ -273,4 +280,4 @@ fs.writeFileSync(path.resolve(process.cwd(), 'sitemap.xml'), sitemapXml, 'utf-8'
 fs.writeFileSync(path.resolve(process.cwd(), 'public', 'sitemap.xml'), sitemapXml, 'utf-8');
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
-console.log(`Prerendered ${generatedCount} static HTML pages, 404.html, and enhanced sitemap.xml`);
+console.log(`Prerendered ${generatedCount} static HTML pages, 404.html, and clean sitemap.xml`);
