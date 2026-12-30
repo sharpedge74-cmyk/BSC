@@ -226,7 +226,7 @@ export function CalculatorPage({ onNavigate }: CalculatorPageProps) {
         <h1 className="mt-2 font-serif text-3xl font-semibold text-ink sm:text-4xl">
           Bra Size Calculator
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-ink-muted">
+        <p data-speakable="true" className="mt-3 text-base leading-relaxed text-ink-muted">
           No &ldquo;+4 inches&rdquo; guesswork, no popups, and nothing uploaded to a server. Start
           with two quick measurements in Basic Mode—or switch to Advanced Mode for six readings
           that account for ribcage comfort and softer or projected shape.

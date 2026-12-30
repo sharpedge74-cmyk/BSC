@@ -11,7 +11,7 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App from '../src/App';
 import { buildStructuredData, ROUTES } from '../src/data/routes';
-import { SITE_URL } from '../src/data/sizingData';
+import { LAST_REVIEWED_DATE, SITE_URL } from '../src/data/sizingData';
 
 const distDir = path.resolve(process.cwd(), 'dist');
 const templatePath = path.join(distDir, 'index.html');
@@ -227,4 +227,48 @@ notFoundHtml = notFoundHtml.replace(
 notFoundHtml = notFoundHtml.replace('<div id="root"></div>', `<div id="root">${notFoundApp}</div>`);
 fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf-8');
 
-console.log(`Prerendered ${generatedCount} static HTML pages + 404.html into dist/`);
+// Enhanced sitemap.xml generated from ROUTES (single source of truth)
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+const sitemapEntries = ROUTES.map((route) => {
+  const loc = `${SITE_URL}${route.path}`;
+  const imgUrl = `${SITE_URL}${route.ogImage}`;
+  return [
+    '  <url>',
+    `    <loc>${escapeXml(loc)}</loc>`,
+    `    <lastmod>${LAST_REVIEWED_DATE}</lastmod>`,
+    `    <changefreq>${route.changefreq}</changefreq>`,
+    `    <priority>${route.priority}</priority>`,
+    `    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(loc)}" />`,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(loc)}" />`,
+    '    <image:image>',
+    `      <image:loc>${escapeXml(imgUrl)}</image:loc>`,
+    `      <image:title>${escapeXml(route.ogImageTitle)}</image:title>`,
+    `      <image:caption>${escapeXml(route.ogImageAlt)}</image:caption>`,
+    '    </image:image>',
+    '  </url>',
+  ].join('\n');
+}).join('\n');
+
+const sitemapXml = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+  '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
+  '        xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  sitemapEntries,
+  '</urlset>',
+  '',
+].join('\n');
+
+fs.writeFileSync(path.resolve(process.cwd(), 'sitemap.xml'), sitemapXml, 'utf-8');
+fs.writeFileSync(path.resolve(process.cwd(), 'public', 'sitemap.xml'), sitemapXml, 'utf-8');
+fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+
+console.log(`Prerendered ${generatedCount} static HTML pages, 404.html, and enhanced sitemap.xml`);

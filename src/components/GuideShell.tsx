@@ -48,7 +48,10 @@ export function GuideShell({
             {hook}
           </p>
         )}
-        <p className="mt-5 rounded-lg border border-line bg-surface p-5 text-base leading-relaxed text-ink">
+        <p
+          data-speakable="true"
+          className="mt-5 rounded-lg border border-line bg-surface p-5 text-base leading-relaxed text-ink"
+        >
           <strong className="font-semibold">Quick answer: </strong>
           {directAnswer}
         </p>

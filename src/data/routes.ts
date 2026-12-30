@@ -1,11 +1,15 @@
 /**
  * Canonical 17-route map, CTR-tuned SEO titles (30–60 chars), meta descriptions (120–160 chars),
- * humanized card hooks, visible AEO FAQs, and rich JSON-LD structured data for BraSizePro.
+ * humanized card hooks, visible AEO FAQs, and comprehensive JSON-LD structured data for BraSizePro.
+ *
+ * Strictly zero AggregateRating, Review, or fabricated credentials anywhere.
  */
 
 import {
+  BRAND_REFERENCES,
   CONTACT_EMAIL,
   EDITORIAL_IMAGES,
+  IMAGE_DIMENSIONS,
   LAST_REVIEWED_DATE,
   REFERENCE_SOURCES,
   SITE_NAME,
@@ -31,8 +35,12 @@ export interface RouteDefinition {
   summary?: string;
   ogImage: string;
   ogImageAlt: string;
+  ogImageTitle: string;
   schemaType: 'WebSite' | 'WebApplication' | 'Article' | 'WebPage';
+  changefreq: 'weekly' | 'monthly';
+  priority: string;
   aboutTopics?: string[];
+  keywords?: string[];
   citationIds?: string[];
   faqs?: FaqItem[];
 }
@@ -57,7 +65,10 @@ export const ROUTES: RouteDefinition[] = [
     category: 'home',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'BraSizePro Bra Size Calculator and Fitting Library',
     schemaType: 'WebSite',
+    changefreq: 'weekly',
+    priority: '1.0',
   },
   {
     path: '/bra-size-calculator',
@@ -71,7 +82,10 @@ export const ROUTES: RouteDefinition[] = [
       'Calculate band, cup, sister sizes, and regional equivalents privately in your browser.',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'BraSizePro Dual-Mode Bra Size Calculator',
     schemaType: 'WebApplication',
+    changefreq: 'weekly',
+    priority: '0.95',
     faqs: [
       {
         q: 'Why does this calculator not add 4 inches to my band size?',
@@ -104,8 +118,12 @@ export const ROUTES: RouteDefinition[] = [
     summary: 'Grab a soft tape and a mirror—get two reliable readings in under two minutes.',
     ogImage: EDITORIAL_IMAGES.homeMeasuring,
     ogImageAlt: HOME_IMG_ALT,
+    ogImageTitle: 'How to Measure Your Bra Size at Home',
     schemaType: 'Article',
+    changefreq: 'monthly',
+    priority: '0.90',
     aboutTopics: ['Bra measuring', 'Underbust measurement', 'Standing bust measurement'],
+    keywords: ['how to measure bra size', 'underbust measurement', 'bust measurement', 'measuring tape'],
     citationIds: ['abtf-framework'],
     faqs: [
       {
@@ -135,8 +153,12 @@ export const ROUTES: RouteDefinition[] = [
     summary: 'Why standing alone can miss a full cup—plus worked math you can actually follow.',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'How to Measure Your Bra Cup Size',
     schemaType: 'Article',
+    changefreq: 'monthly',
+    priority: '0.88',
     aboutTopics: ['Bra cup size', 'Cup difference calculation', 'Breast asymmetry'],
+    keywords: ['how to measure cup size', 'bust minus band', 'leaning bust measurement', 'cup asymmetry'],
     citationIds: ['abtf-framework', 'uk-double-letter'],
     faqs: [
       {
@@ -166,8 +188,12 @@ export const ROUTES: RouteDefinition[] = [
     summary: 'Compare US, UK, EU, and AU tags side by side—and catch the DD/E/F/FF traps fast.',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'International Bra Size Chart (US, UK, EU, AU)',
     schemaType: 'Article',
+    changefreq: 'monthly',
+    priority: '0.90',
     aboutTopics: ['International bra size conversion', 'EN 13402-3', 'US UK EU AU bra charts'],
+    keywords: ['international bra size chart', 'US to UK bra size', 'EU bra size conversion', 'AU bra size chart', 'EN 13402-3'],
     citationIds: ['en-13402', 'uk-double-letter'],
     faqs: [
       {
@@ -197,8 +223,12 @@ export const ROUTES: RouteDefinition[] = [
     summary: 'Out of your size or band feels snug? Swap one step diagonally without losing cup room.',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'Bra Sister Sizes Explained and Chart',
     schemaType: 'Article',
+    changefreq: 'monthly',
+    priority: '0.88',
     aboutTopics: ['Bra sister sizes', 'Cup volume equivalence'],
+    keywords: ['bra sister sizes', 'sister size chart', 'cup volume equivalent', '34C sister size'],
     citationIds: ['uk-double-letter'],
     faqs: [
       {
@@ -228,8 +258,12 @@ export const ROUTES: RouteDefinition[] = [
     summary: 'Test your bra in 60 seconds with our interactive checklist and symptom-to-fix chart.',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: '7-Point Bra Fit Checklist',
     schemaType: 'Article',
+    changefreq: 'monthly',
+    priority: '0.88',
     aboutTopics: ['Bra fit checklist', 'Scoop and swoop', 'Bra troubleshooting'],
+    keywords: ['how to know if bra fits', 'bra fit checklist', 'scoop and swoop', 'band riding up', 'floating gore'],
     citationIds: ['abtf-framework'],
     faqs: [
       {
@@ -259,8 +293,12 @@ export const ROUTES: RouteDefinition[] = [
     summary: 'M&S skips FF, Cacique adds an F—check 8 major brand rules before clicking buy.',
     ogImage: EDITORIAL_IMAGES.brandTextiles,
     ogImageAlt: BRAND_IMG_ALT,
+    ogImageTitle: 'Bra Sizing by Brand — 8 Major Charts Compared',
     schemaType: 'Article',
+    changefreq: 'monthly',
+    priority: '0.90',
     aboutTopics: ['Bra sizing by brand', 'Marks & Spencer FF', 'Lane Bryant Cacique F cup'],
+    keywords: ['bra sizing by brand', 'Marks and Spencer bra size', 'Lane Bryant Cacique cup sizes', 'Victoria Secret sizing'],
     citationIds: [
       'vs-guide',
       'wacoal-guide',
@@ -299,8 +337,12 @@ export const ROUTES: RouteDefinition[] = [
     summary: 'Stop multiplying by 2.5—exact 2.54 cm lookup tables and decimal rounding fixes.',
     ogImage: EDITORIAL_IMAGES.precisionRuler,
     ogImageAlt: RULER_IMG_ALT,
+    ogImageTitle: 'Bra Measurements in Inches and Centimetres',
     schemaType: 'Article',
+    changefreq: 'monthly',
+    priority: '0.85',
     aboutTopics: ['Centimetres to inches bra conversion', 'Band rounding rules'],
+    keywords: ['bra size in cm', 'cm to inches bra size', '2.54 conversion', 'bra rounding rules'],
     citationIds: ['en-13402'],
     faqs: [
       {
@@ -326,8 +368,12 @@ export const ROUTES: RouteDefinition[] = [
     summary: 'Why a 32D is nowhere near a 36D, and how the band—not straps—carries the weight.',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'Understanding Bra Band and Cup Sizes',
     schemaType: 'Article',
+    changefreq: 'monthly',
+    priority: '0.85',
     aboutTopics: ['Bra band size', 'Proportional cup volume', 'Shallow vs projected shape'],
+    keywords: ['band and cup sizes', '32D vs 36D', 'proportional cup volume', 'shallow vs projected'],
     citationIds: ['uk-double-letter'],
     faqs: [
       {
@@ -350,7 +396,10 @@ export const ROUTES: RouteDefinition[] = [
     category: 'trust',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'About BraSizePro',
     schemaType: 'WebPage',
+    changefreq: 'monthly',
+    priority: '0.50',
   },
   {
     path: '/contact',
@@ -362,7 +411,10 @@ export const ROUTES: RouteDefinition[] = [
     category: 'trust',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'Contact BraSizePro',
     schemaType: 'WebPage',
+    changefreq: 'monthly',
+    priority: '0.50',
   },
   {
     path: '/privacy-policy',
@@ -374,7 +426,10 @@ export const ROUTES: RouteDefinition[] = [
     category: 'trust',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'BraSizePro Privacy Policy',
     schemaType: 'WebPage',
+    changefreq: 'monthly',
+    priority: '0.40',
   },
   {
     path: '/terms-of-use',
@@ -386,7 +441,10 @@ export const ROUTES: RouteDefinition[] = [
     category: 'trust',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'BraSizePro Terms of Use',
     schemaType: 'WebPage',
+    changefreq: 'monthly',
+    priority: '0.40',
   },
   {
     path: '/disclaimer',
@@ -398,7 +456,10 @@ export const ROUTES: RouteDefinition[] = [
     category: 'trust',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'BraSizePro Sizing Disclaimer',
     schemaType: 'WebPage',
+    changefreq: 'monthly',
+    priority: '0.40',
   },
   {
     path: '/editorial-policy',
@@ -410,7 +471,10 @@ export const ROUTES: RouteDefinition[] = [
     category: 'trust',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'BraSizePro Editorial and Methodology Policy',
     schemaType: 'WebPage',
+    changefreq: 'monthly',
+    priority: '0.50',
   },
   {
     path: '/sources-and-references',
@@ -422,7 +486,10 @@ export const ROUTES: RouteDefinition[] = [
     category: 'trust',
     ogImage: EDITORIAL_IMAGES.heroTape,
     ogImageAlt: HERO_IMG_ALT,
+    ogImageTitle: 'BraSizePro Sources and References',
     schemaType: 'WebPage',
+    changefreq: 'monthly',
+    priority: '0.60',
   },
 ];
 
@@ -435,45 +502,103 @@ export function getRoute(path: string): RouteDefinition | undefined {
 }
 
 /**
- * Generates justified JSON-LD structured data aligned with visible page content,
- * breadcrumbs (Home -> Page), citations, HowTo steps (Guide 1), and visible FAQs.
+ * Generates comprehensive, strictly factual JSON-LD structured data aligned with visible content.
+ * Zero AggregateRating, Review, or fabricated credentials.
  */
 export function buildStructuredData(route: RouteDefinition): Record<string, unknown>[] {
   const canonicalUrl = `${SITE_URL}${route.path}`;
   const ogImageUrl = `${SITE_URL}${route.ogImage}`;
+  const imageObject = {
+    '@type': 'ImageObject',
+    url: ogImageUrl,
+    width: IMAGE_DIMENSIONS.width,
+    height: IMAGE_DIMENSIONS.height,
+    caption: route.ogImageAlt,
+  };
+  const publisherOrg = {
+    '@type': 'Organization',
+    '@id': `${SITE_URL}/#organization`,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}${EDITORIAL_IMAGES.heroTape}`,
+      width: IMAGE_DIMENSIONS.width,
+      height: IMAGE_DIMENSIONS.height,
+    },
+  };
+  const websiteRef = {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+  };
   const blocks: Record<string, unknown>[] = [];
 
   if (route.path === '/') {
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
       inLanguage: 'en',
       description: route.description,
-      publisher: {
-        '@type': 'Organization',
-        name: SITE_NAME,
-        url: `${SITE_URL}/`,
-      },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      hasPart: [
+        {
+          '@type': 'WebApplication',
+          name: 'BraSizePro Bra Size Calculator',
+          url: `${SITE_URL}/bra-size-calculator`,
+        },
+        ...GUIDE_ROUTES.map((g) => ({
+          '@type': 'Article',
+          headline: g.h1,
+          url: `${SITE_URL}${g.path}`,
+        })),
+      ],
     });
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}${EDITORIAL_IMAGES.heroTape}`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}${EDITORIAL_IMAGES.heroTape}`,
+        width: IMAGE_DIMENSIONS.width,
+        height: IMAGE_DIMENSIONS.height,
+      },
+      email: CONTACT_EMAIL,
       description:
         'Independent bra-sizing reference resource offering private browser-side estimation tools and educational fitting guides.',
+      publishingPrinciples: `${SITE_URL}/editorial-policy`,
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'editorial support',
         email: CONTACT_EMAIL,
+        availableLanguage: ['English'],
       },
+    });
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Eight essential bra-sizing guides',
+      itemListOrder: 'https://schema.org/ItemListOrderAscending',
+      numberOfItems: GUIDE_ROUTES.length,
+      itemListElement: GUIDE_ROUTES.map((g, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: g.h1,
+        url: `${SITE_URL}${g.path}`,
+        description: g.summary,
+      })),
     });
     return blocks;
   }
 
+  // Visible 2-level breadcrumb across all inner pages
   blocks.push({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -487,15 +612,22 @@ export function buildStructuredData(route: RouteDefinition): Record<string, unkn
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
+      '@id': `${canonicalUrl}#app`,
       name: 'BraSizePro Bra Size Calculator',
       url: canonicalUrl,
-      image: ogImageUrl,
+      image: imageObject,
       inLanguage: 'en',
       applicationCategory: 'LifestyleApplication',
+      applicationSubCategory: 'Measurement Calculator',
       operatingSystem: 'All',
-      browserRequirements: 'Requires JavaScript for live recalculation; reference tables render without JS.',
+      isAccessibleForFree: true,
+      browserRequirements:
+        'Requires JavaScript for live recalculation; sample result and reference tables render without JS.',
       dateModified: LAST_REVIEWED_DATE,
       description: route.description,
+      creator: publisherOrg,
+      publisher: publisherOrg,
+      isPartOf: websiteRef,
       featureList: [
         'Basic 2-measurement mode (direct underbust + standing bust)',
         'Advanced 6-measurement mode (loose, snug, tight underbust + standing, leaning, lying bust)',
@@ -508,6 +640,22 @@ export function buildStructuredData(route: RouteDefinition): Record<string, unkn
         '@type': 'Offer',
         price: '0',
         priceCurrency: 'USD',
+      },
+    });
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: route.title,
+      description: route.description,
+      inLanguage: 'en',
+      isPartOf: websiteRef,
+      primaryImageOfPage: imageObject,
+      dateModified: LAST_REVIEWED_DATE,
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '[data-speakable="true"]'],
       },
     });
   } else if (route.schemaType === 'Article') {
@@ -524,42 +672,44 @@ export function buildStructuredData(route: RouteDefinition): Record<string, unkn
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'Article',
+      '@id': `${canonicalUrl}#article`,
       headline: route.h1,
+      alternativeHeadline: route.title.replace(/\s*\|\s*BraSizePro$/, ''),
       description: route.description,
-      image: [ogImageUrl],
+      image: [imageObject],
       inLanguage: 'en',
+      articleSection: 'Bra Sizing Guides',
+      isAccessibleForFree: true,
       url: canonicalUrl,
       datePublished: LAST_REVIEWED_DATE,
       dateModified: LAST_REVIEWED_DATE,
-      isPartOf: {
-        '@type': 'WebSite',
-        name: SITE_NAME,
-        url: `${SITE_URL}/`,
-      },
+      isPartOf: websiteRef,
       author: {
         '@type': 'Organization',
         name: `${SITE_NAME} Editorial Team`,
         url: `${SITE_URL}/editorial-policy`,
       },
-      publisher: {
-        '@type': 'Organization',
-        name: SITE_NAME,
-        url: `${SITE_URL}/`,
-      },
+      publisher: publisherOrg,
       mainEntityOfPage: canonicalUrl,
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '[data-speakable="true"]'],
+      },
+      ...(route.keywords?.length ? { keywords: route.keywords.join(', ') } : {}),
       ...(route.aboutTopics?.length
         ? { about: route.aboutTopics.map((name) => ({ '@type': 'Thing', name })) }
         : {}),
       ...(citations.length ? { citation: citations } : {}),
     });
 
+    // Guide-specific valid Schema.org enrichments matching visible content 1:1
     if (route.path === '/how-to-measure-bra-size') {
       blocks.push({
         '@context': 'https://schema.org',
         '@type': 'HowTo',
         name: 'How to Measure Your Bra Size at Home',
         description: route.description,
-        image: ogImageUrl,
+        image: imageObject,
         totalTime: 'PT2M',
         supply: [
           { '@type': 'HowToSupply', name: 'Soft cloth or plastic measuring tape' },
@@ -592,6 +742,241 @@ export function buildStructuredData(route: RouteDefinition): Record<string, unkn
             text: 'Repeat both measurements to confirm they fall within half an inch; if tissue is soft or fuller, also record a 90-degree leaning reading for Advanced Mode.',
           },
         ],
+      });
+    } else if (route.path === '/how-to-measure-bra-cup-size') {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: 'How to Calculate Your Bra Cup Size',
+        description: route.description,
+        image: imageObject,
+        step: [
+          {
+            '@type': 'HowToStep',
+            position: 1,
+            name: 'Measure standing, leaning, and lying bust',
+            text: 'Take three bust readings: upright with arms relaxed, leaning forward at 90 degrees, and lying flat on your back.',
+          },
+          {
+            '@type': 'HowToStep',
+            position: 2,
+            name: 'Choose a representative bust reading',
+            text: 'Average the three readings when they are within 2.5 inches; weight leaning higher when spread exceeds 2.5 inches.',
+          },
+          {
+            '@type': 'HowToStep',
+            position: 3,
+            name: 'Subtract your band size to find the cup letter',
+            text: 'Subtract your calculated band size from your bust measurement. Roughly every 1 inch (2.54 cm) equals one cup letter in US, UK, and AU specialty sizing.',
+          },
+        ],
+      });
+    } else if (route.path === '/international-bra-size-chart') {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: 'US, UK, EU, and AU/NZ Bra Band and Cup Conversion Tables',
+        description:
+          'Side-by-side tag-equivalent band conversions (US/UK 28–48, EU 60–110, AU 6–26) and cup progressions (AA–UK K), plus a separate EN 13402-3 2 cm metric interval table.',
+        url: canonicalUrl,
+        inLanguage: 'en',
+        isAccessibleForFree: true,
+        dateModified: LAST_REVIEWED_DATE,
+        creator: publisherOrg,
+        variableMeasured: ['Underbust band size', 'Bust minus band cup difference', 'EN 13402-3 metric interval'],
+      });
+    } else if (route.path === '/bra-sister-sizes') {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'DefinedTermSet',
+        name: 'Bra Sister Size Terminology',
+        url: canonicalUrl,
+        hasDefinedTerm: [
+          {
+            '@type': 'DefinedTerm',
+            name: 'Sister size',
+            description:
+              'A neighboring bra size whose cup holds nearly the same volume on a different band number (one band down + one cup up, or one band up + one cup down).',
+          },
+        ],
+      });
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: 'How to Find a Sister Size Across US and UK Labels',
+        description: 'Convert regions before stepping diagonally so cup letters stay aligned.',
+        step: [
+          {
+            '@type': 'HowToStep',
+            position: 1,
+            name: 'Convert to the target region first',
+            text: 'Match your starting size in the target regional chart before adjusting bands (for example, US 34DDD equals UK 34E).',
+          },
+          {
+            '@type': 'HowToStep',
+            position: 2,
+            name: 'Step one band and one cup in opposite directions',
+            text: 'Go down one band and up one cup for a firmer fit (UK 34E to UK 32F), or up one band and down one cup for a looser band (UK 34E to UK 36DD).',
+          },
+          {
+            '@type': 'HowToStep',
+            position: 3,
+            name: 'Stop at one sister-size step',
+            text: 'Avoid jumping two or more band sizes away so wire width, strap placement, and anchor support stay proportionate.',
+          },
+        ],
+      });
+    } else if (route.path === '/how-to-know-if-your-bra-fits') {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: '7-Point Bra Fit Self-Check',
+        description: route.description,
+        totalTime: 'PT1M',
+        step: [
+          { '@type': 'HowToStep', position: 1, name: 'Loosest hook holds firmly', text: 'Confirm a brand-new bra feels snug and stable on the loosest hook.' },
+          { '@type': 'HowToStep', position: 2, name: 'Band sits level in back', text: 'Check sideways in a mirror that the back of the band runs straight across.' },
+          { '@type': 'HowToStep', position: 3, name: 'Center gore rests flat', text: 'On underwire bras, verify the center fabric bridge lies flat against your breastbone.' },
+          { '@type': 'HowToStep', position: 4, name: 'Wires frame tissue cleanly', text: 'Ensure underwires follow your natural crease without poking soft breast tissue.' },
+          { '@type': 'HowToStep', position: 5, name: 'Smooth cup edge', text: 'After scooping and swooping, confirm tissue sits cleanly inside cups without overflow or large gaps.' },
+          { '@type': 'HowToStep', position: 6, name: 'Straps stay put without digging', text: 'Adjust straps lightly so they stay on without carrying heavy weight or leaving deep grooves.' },
+          { '@type': 'HowToStep', position: 7, name: 'Stays anchored when you move', text: 'Raise both arms overhead and twist gently; the band should stay down beneath your chest.' },
+        ],
+      });
+    } else if (route.path === '/bra-sizing-by-brand') {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: 'Eight Bra Brands Compared for Sizing Rules',
+        itemListOrder: 'https://schema.org/ItemListUnordered',
+        numberOfItems: BRAND_REFERENCES.length,
+        itemListElement: BRAND_REFERENCES.map((brand, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'Brand',
+            name: brand.name,
+            description: brand.keyQuirk,
+            url: brand.sourceUrl,
+          },
+        })),
+      });
+    } else if (route.path === '/bra-measurements-inches-centimeters') {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: 'Exact Bra Measurement Inches to Centimetres Table (1 in = 2.54 cm)',
+        description:
+          'Lookup table converting 26 to 50 inches into exact centimetres using 2.54 cm per inch, paired with basic US/UK and EU tag band mappings.',
+        url: canonicalUrl,
+        inLanguage: 'en',
+        isAccessibleForFree: true,
+        dateModified: LAST_REVIEWED_DATE,
+        creator: publisherOrg,
+        variableMeasured: ['Inches', 'Centimetres', 'US/UK Band Size', 'EU Tag Band Size'],
+      });
+    } else if (route.path === '/understanding-bra-band-and-cup-sizes') {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'DefinedTermSet',
+        name: 'Core Bra Band and Cup Sizing Definitions',
+        url: canonicalUrl,
+        hasDefinedTerm: [
+          {
+            '@type': 'DefinedTerm',
+            name: 'Band size',
+            description:
+              'The numeric part of a bra label corresponding to ribcage circumference; provides roughly 80% of the bra’s structural support.',
+          },
+          {
+            '@type': 'DefinedTerm',
+            name: 'Cup size',
+            description:
+              'The letter part of a bra label representing the difference between fullest bust and band size; cup volume scales proportionally with band size.',
+          },
+          {
+            '@type': 'DefinedTerm',
+            name: 'Shallow vs. projected shape',
+            description:
+              'Describes whether breast tissue spreads gently across a wider base (shallow) or extends further forward from the chest wall (projected).',
+          },
+        ],
+      });
+    }
+  } else if (route.category === 'trust') {
+    if (route.path === '/about') {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        url: canonicalUrl,
+        name: route.title,
+        description: route.description,
+        inLanguage: 'en',
+        isPartOf: websiteRef,
+        mainEntity: publisherOrg,
+        dateModified: LAST_REVIEWED_DATE,
+      });
+    } else if (route.path === '/contact') {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        url: canonicalUrl,
+        name: route.title,
+        description: route.description,
+        inLanguage: 'en',
+        isPartOf: websiteRef,
+        mainEntity: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          email: CONTACT_EMAIL,
+          url: `${SITE_URL}/`,
+          contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'editorial support',
+            email: CONTACT_EMAIL,
+          },
+        },
+      });
+    } else if (route.path === '/sources-and-references') {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        url: canonicalUrl,
+        name: route.title,
+        description: route.description,
+        inLanguage: 'en',
+        isPartOf: websiteRef,
+        dateModified: LAST_REVIEWED_DATE,
+        mainEntity: {
+          '@type': 'ItemList',
+          name: 'Primary Standards, Fitting Frameworks, and Brand Charts',
+          numberOfItems: REFERENCE_SOURCES.length,
+          itemListElement: REFERENCE_SOURCES.map((src, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            item: {
+              '@type': 'CreativeWork',
+              name: src.title,
+              publisher: { '@type': 'Organization', name: src.publisher },
+              url: src.url,
+              description: src.notes,
+            },
+          })),
+        },
+      });
+    } else {
+      blocks.push({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        url: canonicalUrl,
+        name: route.title,
+        description: route.description,
+        inLanguage: 'en',
+        isPartOf: websiteRef,
+        dateModified: LAST_REVIEWED_DATE,
+        ...(route.path === '/editorial-policy'
+          ? { publishingPrinciples: canonicalUrl }
+          : {}),
       });
     }
   }
