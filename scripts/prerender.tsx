@@ -113,10 +113,12 @@ for (const route of ROUTES) {
   html = html.replace('</head>', `${jsonLdScripts}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${renderedApp}</div>`);
 
+  // Output extensionless .html files (e.g. dist/bra-size-calculator.html) so GitHub Pages
+  // serves clean URLs without forcing a 301 redirect to a trailing slash (/).
   const targetFile =
     route.path === '/'
       ? path.join(distDir, 'index.html')
-      : path.join(distDir, route.path.replace(/^\/+/, ''), 'index.html');
+      : path.join(distDir, `${route.path.replace(/^\/+/, '')}.html`);
 
   fs.mkdirSync(path.dirname(targetFile), { recursive: true });
   fs.writeFileSync(targetFile, html, 'utf-8');

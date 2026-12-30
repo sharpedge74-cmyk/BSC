@@ -173,8 +173,21 @@ export default function App({ initialPath }: AppProps) {
   }, []);
 
   useEffect(() => {
+    const stripTrailingSlash = () => {
+      const { pathname, search, hash } = window.location;
+      if (pathname.length > 1 && pathname.endsWith('/')) {
+        const clean = normalizePath(pathname);
+        window.history.replaceState({}, '', `${clean}${search}${hash}`);
+        return clean;
+      }
+      return normalizePath(pathname);
+    };
+
+    const initialClean = stripTrailingSlash();
+    setCurrentPath((prev) => (prev !== initialClean ? initialClean : prev));
+
     const onPopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname));
+      setCurrentPath(stripTrailingSlash());
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
