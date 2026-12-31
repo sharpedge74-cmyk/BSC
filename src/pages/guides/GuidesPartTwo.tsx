@@ -4,8 +4,10 @@ import { GuideShell } from '../../components/GuideShell';
 import { RouterLink } from '../../components/RouterLink';
 import { getRoute } from '../../data/routes';
 import {
+  BAND_CONVERSIONS,
   BRAND_REFERENCES,
   CM_PER_INCH,
+  CUP_PROGRESSION,
   EDITORIAL_IMAGES,
   IMAGE_DIMENSIONS,
   usUkBandToEuTag,
@@ -543,6 +545,66 @@ export function BandAndCupBasicsGuide({ onNavigate }: GuideProps) {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section id="bust-size-chart" className="scroll-mt-24 space-y-4">
+        <h2 className="font-serif text-2xl font-semibold text-ink">
+          Bra Size to Bust Size Chart
+        </h2>
+        <p className="prose-measure text-ink-muted">
+          <strong>Bust size</strong> is your full chest body measurement in inches or centimetres,
+          while <strong>bra size</strong> combines your band number (approximate underbust) with a
+          cup letter (how many inches fuller your bust is than that band).
+        </p>
+        <p className="prose-measure text-sm text-ink-muted">
+          The table below covers bands <strong>28–44</strong> and cups <strong>A–G</strong> using
+          our standard 1-inch-per-cup reference progression. Because UK and US cup labels differ
+          above DD, columns past DD show both labels side by side (<strong>UK E / US DDD</strong>{' '}
+          and <strong>UK F / US G</strong>). All values are <strong>approximate</strong> starting
+          points—real-world fit varies by brand, fabric stretch, and breast shape.
+        </p>
+
+        <div className="editorial-table-wrap rounded-lg border border-line bg-surface-card">
+          <table className="w-full min-w-[740px] text-left text-sm">
+            <thead className="border-b border-line bg-surface text-xs font-semibold uppercase tracking-wider text-ink-muted">
+              <tr>
+                <th className="px-3.5 py-3">Band</th>
+                {CUP_PROGRESSION.slice(1, 8).map((cup) => (
+                  <th key={cup.index} className="px-3.5 py-3">
+                    {cup.uk === cup.usShort ? cup.uk : `UK ${cup.uk} / US ${cup.usShort}`}
+                    <span className="block font-mono text-[11px] font-normal normal-case text-ink-subtle">
+                      +{cup.index}"
+                    </span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line font-mono tabular-nums">
+              {BAND_CONVERSIONS.filter((b) => b.usUk >= 28 && b.usUk <= 44).map((band) => (
+                <tr key={band.usUk}>
+                  <td className="px-3.5 py-2.5 font-semibold text-ink">{band.usUk}</td>
+                  {CUP_PROGRESSION.slice(1, 8).map((cup) => {
+                    const bustIn = band.usUk + cup.index;
+                    const bustCm = (bustIn * CM_PER_INCH).toFixed(1);
+                    return (
+                      <td key={cup.index} className="px-3.5 py-2.5 text-ink">
+                        <span>{bustIn}"</span>
+                        <span className="block text-xs text-ink-subtle">{bustCm} cm</span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p className="prose-measure rounded-md border border-line bg-surface p-4 text-sm text-ink-muted">
+          <strong className="text-ink">Worked example (34D):</strong> A 34 band represents an
+          approximate 34" underbust, and a D cup adds 4" of bust-to-band difference.{' '}
+          <span className="font-mono text-ink">34 + 4 = 38"</span> (about{' '}
+          <span className="font-mono text-ink">{(38 * CM_PER_INCH).toFixed(1)} cm</span> full bust).
+        </p>
       </section>
 
       <section className="prose-measure space-y-4">

@@ -42,13 +42,13 @@ export function AboutPage({ onNavigate }: TrustPageProps) {
   return (
     <TrustShell path="/about" onNavigate={onNavigate}>
       <p className="text-ink">
-        <strong>BraSizePro</strong> is an independent, privacy-first online reference built to make
-        bra sizing easier to understand—without confusing charts, popups, or hidden formulas.
+        <strong>BraSizePro</strong> is published by the <strong>BraSizePro Team</strong>. We built
+        it to provide a free bra size calculator and plain-English fitting guides in one place—no
+        accounts, no popups, and no hidden formulas.
       </p>
-      <h2 className="pt-2 font-serif text-2xl font-semibold text-ink">What we built</h2>
+      <h2 className="pt-2 font-serif text-2xl font-semibold text-ink">What we offer</h2>
       <p>
-        Instead of publishing dozens of near-identical calculators for every search term or brand,
-        BraSizePro focuses on one transparent{' '}
+        BraSizePro centers on a free{' '}
         <RouterLink
           to="/bra-size-calculator"
           onNavigate={onNavigate}
@@ -56,20 +56,36 @@ export function AboutPage({ onNavigate }: TrustPageProps) {
         >
           Bra Size Calculator
         </RouterLink>{' '}
-        backed by eight distinct educational guides. Each page answers one clear question about
-        measuring, cup math, regional conversions, sister sizes, fit troubleshooting, or brand
-        differences.
+        supported by eight focused fitting guides covering home measuring, cup differences,
+        international conversions, sister sizes, fit checks, brand charts, unit conversion, and
+        band-and-cup basics.
       </p>
-      <h2 className="pt-2 font-serif text-2xl font-semibold text-ink">Privacy by design</h2>
+      <h2 className="pt-2 font-serif text-2xl font-semibold text-ink">How the calculator works</h2>
       <p>
-        All calculations run directly in your browser. BraSizePro has no user accounts, no cloud
-        database, and no mechanism to store or transmit your measurements anywhere.
+        The calculator runs entirely inside your browser, so the numbers you enter stay on your
+        device. Basic Mode uses a direct underbust (+0) method rather than adding four inches, and
+        Advanced Mode applies documented six-measurement steps displayed next to every result.
       </p>
-      <h2 className="pt-2 font-serif text-2xl font-semibold text-ink">Honest limits</h2>
+      <h2 className="pt-2 font-serif text-2xl font-semibold text-ink">Sources &amp; references</h2>
       <p>
-        We do not claim medical expertise, formal fitting certifications, or a single “universal”
-        bra formula. Every size shown on this site is a documented starting estimate based on
-        public fitting references and manufacturer charts.
+        Our brand notes and size conversions draw on published brand size guides and public sizing
+        references. You can review the full list on our{' '}
+        <RouterLink
+          to="/sources-and-references"
+          onNavigate={onNavigate}
+          className="text-accent underline underline-offset-4"
+        >
+          Sources and References
+        </RouterLink>{' '}
+        page.
+      </p>
+      <h2 className="pt-2 font-serif text-2xl font-semibold text-ink">
+        Starting estimates &amp; corrections
+      </h2>
+      <p>
+        Every size shown on BraSizePro is a starting estimate—actual fit varies by brand, fabric,
+        and style. If you spot a broken link, outdated chart note, or math error, email the
+        BraSizePro Team at <span className="font-mono text-ink">{CONTACT_EMAIL}</span>.
       </p>
     </TrustShell>
   );
@@ -136,20 +152,19 @@ export function PrivacyPolicyPage({ onNavigate }: TrustPageProps) {
         calculator.
       </p>
       <h2 className="pt-2 font-serif text-2xl font-semibold text-ink">
-        3. Cookies, consent &amp; future advertising
+        3. Website analytics (Ahrefs Web Analytics)
       </h2>
       <p>
-        During development, BraSizePro serves no advertisements and runs no measurement tracking.
-        If standard display advertising (such as Google AdSense) is enabled on the live domain,
-        third-party vendors may use cookies to serve ads based on a visitor’s prior visits to this
-        or other websites. Visitors may manage ad personalization anytime via Google Ad Settings or
-        browser privacy controls.
+        BraSizePro uses <strong>Ahrefs Web Analytics</strong> (loaded from{' '}
+        <span className="font-mono text-ink">analytics.ahrefs.com</span>) to measure basic,
+        aggregated website traffic—such as page views, referral sources, and general device or
+        country trends—so we can understand which guides readers use most. Ahrefs Web Analytics is
+        designed to collect aggregate site statistics without using cookies to track you across
+        other websites.
       </p>
       <p>
-        Before personalized ads are served to visitors in the European Economic Area, the UK, or
-        Switzerland, a compliant consent prompt will be provided to choose or decline advertising
-        cookies. California visitors may likewise opt out of targeted advertising preferences under
-        applicable privacy rights (CPRA).
+        Numbers you enter into the Bra Size Calculator are <strong>never</strong> shared with
+        Ahrefs Web Analytics and always stay inside your browser.
       </p>
       <h2 className="pt-2 font-serif text-2xl font-semibold text-ink">4. External links</h2>
       <p>

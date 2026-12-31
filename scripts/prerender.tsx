@@ -280,4 +280,52 @@ fs.writeFileSync(path.resolve(process.cwd(), 'sitemap.xml'), sitemapXml, 'utf-8'
 fs.writeFileSync(path.resolve(process.cwd(), 'public', 'sitemap.xml'), sitemapXml, 'utf-8');
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
-console.log(`Prerendered ${generatedCount} static HTML pages, 404.html, and clean sitemap.xml`);
+// Static HTML forwarding files for legacy URLs (excluded from sitemap.xml, no noindex).
+const LEGACY_FORWARDS: Record<string, string> = {
+  'bra-size-to-bust-size-chart': 'understanding-bra-band-and-cup-sizes#bust-size-chart',
+  'bra-size-to-measurements': 'understanding-bra-band-and-cup-sizes#bust-size-chart',
+  'bra-cup-size-guide': 'how-to-measure-bra-cup-size',
+  'first-bra-calculator': 'bra-size-calculator',
+  'bra-fit-checker': 'how-to-know-if-your-bra-fits',
+  'signs-your-bra-doesnt-fit': 'how-to-know-if-your-bra-fits',
+  'sister-sizing-explained': 'bra-sister-sizes',
+  'how-bra-sizes-are-determined': 'understanding-bra-band-and-cup-sizes',
+  'bra-sizing-methodology': 'understanding-bra-band-and-cup-sizes',
+  'are-bra-sizes-universal': 'bra-sizing-by-brand',
+  'brand-size-converter': 'bra-sizing-by-brand',
+  'how-to-measure-bra-size-at-home': 'how-to-measure-bra-size',
+  'bra-measurement-chart': 'bra-measurements-inches-centimeters',
+};
+
+let forwardCount = 0;
+for (const [oldSlug, targetPath] of Object.entries(LEGACY_FORWARDS)) {
+  const targetUrl = `${SITE_URL}/${targetPath}`;
+  const forwardHtml = [
+    '<!doctype html>',
+    '<html lang="en">',
+    '  <head>',
+    '    <meta charset="UTF-8" />',
+    '    <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+    '    <title>Page Moved | BraSizePro</title>',
+    `    <meta http-equiv="refresh" content="0; url=${escapeAttr(targetUrl)}" />`,
+    `    <link rel="canonical" href="${escapeAttr(targetUrl)}" />`,
+    '  </head>',
+    '  <body style="font-family: system-ui, -apple-system, sans-serif; background: #faf9f7; color: #1a1918; margin: 0; padding: 4rem 1.5rem; text-align: center;">',
+    '    <main style="max-width: 36rem; margin: 0 auto;">',
+    '      <h1 style="font-size: 1.5rem; margin: 0 0 1rem;">This page has moved</h1>',
+    '      <p style="color: #524d47; line-height: 1.6;">',
+    `        If you are not redirected automatically, continue to <a href="${escapeAttr(targetUrl)}" style="color: #1e3a5f; text-decoration: underline;">${escapeAttr(targetUrl)}</a>.`,
+    '      </p>',
+    '    </main>',
+    '  </body>',
+    '</html>',
+    '',
+  ].join('\n');
+
+  fs.writeFileSync(path.join(distDir, `${oldSlug}.html`), forwardHtml, 'utf-8');
+  forwardCount += 1;
+}
+
+console.log(
+  `Prerendered ${generatedCount} static HTML pages, ${forwardCount} forwarding pages, 404.html, and clean sitemap.xml`,
+);

@@ -197,14 +197,15 @@ export default function App({ initialPath }: AppProps) {
     updateHeadMeta(currentPath);
   }, [currentPath]);
 
-  // Deterministic post-render scroll for hash targets like /#guides (fixes M6)
+  // Deterministic post-render scroll for hash targets like /#guides or #bust-size-chart
   useEffect(() => {
-    if (!pendingSection) return;
+    const hashId = pendingSection ?? (typeof window !== 'undefined' ? window.location.hash.replace(/^#/, '') : '');
+    if (!hashId) return;
     const raf = requestAnimationFrame(() => {
-      const el = document.getElementById(pendingSection);
+      const el = document.getElementById(hashId);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
-        setPendingSection(null);
+        if (pendingSection) setPendingSection(null);
       }
     });
     return () => cancelAnimationFrame(raf);
